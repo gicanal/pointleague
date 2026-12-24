@@ -23,7 +23,7 @@
 <body>
 <!-- >>> CONFIGURAZIONE: incolla qui l'indirizzo COMPLETO dell'app (link short.io, oppure .../exec?mode=reception) <<< -->
 <script>
-    var APP_URL = 'https://pointleague.short.gy/reception';
+  var APP_URL = 'https://script.google.com/macros/s/INCOLLA_ID_DEPLOY/exec?mode=reception';
 </script>
 <iframe id="app" allow="clipboard-write" title="Point League Reception"></iframe>
 <div id="fallback">Impossibile caricare l'app. <a id="direct" href="#">Aprila direttamente</a></div>
@@ -31,18 +31,6 @@
   var url = APP_URL;
   document.getElementById('app').src = url;
   document.getElementById('direct').href = url;
-  (function () {
-    var f = document.getElementById('app'), vv = window.visualViewport;
-    function fit() {
-      if (!vv) return;
-      f.style.height = vv.height + 'px';
-      f.style.top = vv.offsetTop + 'px';
-    }
-    if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
-    window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
-    window.addEventListener('scroll', function () { window.scrollTo(0, 0); });
-    fit();
-  })();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
