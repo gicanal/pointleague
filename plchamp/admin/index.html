@@ -22,8 +22,8 @@
 <script src="../config.js"></script>
 <script>
   var f = document.getElementById('app');
-  function apri(mode) { f.src = EXEC_URL + '?mode=' + mode + '&pwa=1'; }
-  if (EXEC_URL.indexOf('INCOLLA') >= 0) { f.style.display = 'none'; document.getElementById('manca').style.display = 'block'; }
+  function apri(mode) { f.src = mode === 'admin' ? URL_ADMIN : mode === 'arbitro' ? URL_ARBITRO : URL_TEAM; }
+  if ([URL_ADMIN].join(' ').indexOf('INCOLLA') >= 0) { f.style.display = 'none'; document.getElementById('manca').style.display = 'block'; }
   else apri('admin');
   /* con la tastiera iOS l'area visibile si restringe: l'iframe la segue */
   if (window.visualViewport) visualViewport.addEventListener('resize', function () { f.style.height = visualViewport.height + 'px'; });
