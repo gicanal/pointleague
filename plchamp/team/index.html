@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PL Champ Team</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#c62828">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PL Champ Team">
+<style>
+  html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+  iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  #manca{display:none;font-family:Arial,sans-serif;text-align:center;padding:40px 20px}
+</style>
+</head>
+<body>
+<iframe id="app" allow="clipboard-write; fullscreen; screen-wake-lock" allowfullscreen title="PL Champ Team"></iframe>
+<div id="manca">App non configurata: inserisci l'URL nel file <b>config.js</b>.</div>
+<script src="../config.js"></script>
+<script>
+  var f = document.getElementById('app');
+  function apri(mode) { f.src = EXEC_URL + '?mode=' + mode + '&pwa=1'; }
+  if (EXEC_URL.indexOf('INCOLLA') >= 0) { f.style.display = 'none'; document.getElementById('manca').style.display = 'block'; }
+  else apri('team');
+  /* passaggio Team <-> Arbitro restando dentro l'app: solo queste due pagine */
+  window.addEventListener('message', function (e) {
+    var v = e.data && e.data.torneo;
+    if (/googleusercontent\.com$/.test(e.origin) && (v === 'arbitro' || v === 'team')) apri(v);
+  });
+  /* con la tastiera iOS l'area visibile si restringe: l'iframe la segue */
+  if (window.visualViewport) visualViewport.addEventListener('resize', function () { f.style.height = visualViewport.height + 'px'; });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
