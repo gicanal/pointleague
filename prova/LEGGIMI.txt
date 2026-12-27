@@ -1,0 +1,22 @@
+PROVA — tre app installabili (icone nere) per provare il nuovo template
+
+1) Crea il deployment della PROVA (una volta sola)
+   Nel file del torneo di prova: Estensioni > Apps Script > Distribuisci > Nuova distribuzione > App web
+   Esegui come: Me · Chi ha accesso: Chiunque.  Copia l'URL che finisce con /exec.
+
+2) Incolla l'URL in prova/config.js (riga PROVA_URL) e carica la cartella 'prova' nel repo gicanal/pointleague,
+   accanto a player, reception, admin.  Indirizzi:
+     https://gicanal.github.io/pointleague/prova/player/
+     https://gicanal.github.io/pointleague/prova/reception/
+     https://gicanal.github.io/pointleague/prova/admin/
+   Sul telefono: apri l'indirizzo e "Aggiungi a Home" (iPhone: Safari > Condividi > Aggiungi a Home).
+
+3) Dopo ogni modifica al codice (Git non si tocca piu')
+   Salva i file nell'editor, poi: Distribuisci > Gestisci distribuzioni > matita (modifica) >
+   Versione: "Nuova versione" > Distribuisci.  L'URL resta identico e le tre icone mostrano subito la versione nuova.
+   (Se cambi solo Index.html o App.gs va bene lo stesso: conta la nuova versione del deployment.)
+
+Note
+ - Il PIN iniziale e' 1111. Il PIN viene ricordato per dispositivo e per indirizzo.
+ - Un'icona nera = PROVA. Le icone di produzione (player, reception, admin) non vengono toccate.
+ - Se rifai la clonazione del torneo di prova, il deployment cambia: serve un nuovo URL in config.js.

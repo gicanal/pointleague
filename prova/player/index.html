@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prova Player</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prova Player">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#fff;
+         padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  #fallback{display:none;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:40px 20px}
+  #fallback a{color:#ffd600}
+</style>
+</head>
+<body>
+<!-- L'indirizzo dell'app di PROVA e' in ../config.js (uno solo per Player, Reception e Admin) -->
+<script src="../config.js"></script>
+<iframe id="app" allow="clipboard-write" title="Prova Player"></iframe>
+<div id="fallback"></div>
+<script>
+  var f = document.getElementById('fallback');
+  if (typeof PROVA_URL === 'undefined' || PROVA_URL.indexOf('INCOLLA') >= 0) {
+    f.style.display = 'block';
+    f.innerHTML = 'Indirizzo di prova non configurato.<br>Modifica <b>prova/config.js</b> nel repository.';
+    document.getElementById('app').style.display = 'none';
+  } else {
+    var url = PROVA_URL + '?mode=player';
+    document.getElementById('app').src = url;
+    f.innerHTML = 'Impossibile caricare l\'app. <a href="' + url + '">Aprila direttamente</a>';
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
