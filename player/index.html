@@ -23,15 +23,16 @@
 <body>
 <!-- >>> CONFIGURAZIONE: incolla qui l'indirizzo COMPLETO dell'app (link short.io, oppure .../exec?mode=player) <<< -->
 <script>
-  var APP_URL = 'https://pointleague.short.gy/player';
+  var APP_URL = 'https://script.google.com/macros/s/INCOLLA_ID_DEPLOY/exec?mode=player';
 </script>
 <iframe id="app" allow="clipboard-write" title="Point League"></iframe>
 <div id="fallback">Impossibile caricare l'app. <a id="direct" href="#">Aprila direttamente</a></div>
 <script>
-  var url = APP_URL;
+  var url = APP_URL + (APP_URL.indexOf('?') < 0 ? '?' : '&') + 'app=1';   // segnala all'app che e' aperta dalla PWA (niente banner "Meglio con l'app")
   document.getElementById('app').src = url;
   document.getElementById('direct').href = url;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
+<script src="../pl-install.js"></script>
 </body>
 </html>
