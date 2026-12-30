@@ -23,13 +23,13 @@
 <body>
 <!-- >>> CONFIGURAZIONE: incolla qui l'indirizzo COMPLETO dell'app (link short.io, oppure .../exec?mode=player) <<< -->
 <script>
-  var APP_URL = 'https://pointleague.short.gy/player-57';
+  var APP_URL = 'https://script.google.com/macros/s/INCOLLA_ID_DEPLOY_57/exec?mode=player';
 </script>
 <iframe id="app" allow="clipboard-write" title="Point League 57"></iframe>
 <div id="fallback">Impossibile caricare l'app. <a id="direct" href="#">Aprila direttamente</a></div>
 <script>
   var inst = false; try { inst = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) {}
-  var url = inst ? APP_URL + (APP_URL.indexOf('?') < 0 ? '?' : '&') + 'app=1' : APP_URL;   // app=1 SOLO se aperta dall'icona installata (niente banner "Meglio con l'app")
+  var url = APP_URL + (APP_URL.indexOf('?') < 0 ? '?' : '&') + (inst ? 'app=1' : 'nobanner=1');   // app=1: aperta dall'icona installata; nobanner=1: pagina GitHub aperta nel browser (niente banner "Meglio con l'app": siamo gia' sulla pagina di installazione)
   document.getElementById('app').src = url;
   document.getElementById('direct').href = url;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
