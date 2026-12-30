@@ -7,7 +7,8 @@
   var KEY = 'pl_inst_hide';
   function standalone() { try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; } }
   if (standalone()) return;
-  try { var h = Number(localStorage.getItem(KEY)); if (h && Date.now() < h) return; } catch (e) {}
+  var forza = /[?&]install=1(&|$)/.test(location.search);   // arrivati dal banner "Meglio con l'app": mostra sempre le istruzioni
+  if (!forza) { try { var h = Number(localStorage.getItem(KEY)); if (h && Date.now() < h) return; } catch (e) {} }
   var ua = navigator.userAgent || '';
   var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
@@ -36,8 +37,20 @@
   if (ios) {   // iPhone/iPad: nessuna API di installazione, solo istruzioni. Fuori da Safari non si puo' installare.
     var safari = !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
     function pronto() {
-      mostra(safari ? '\ud83d\udcf2 <b>Installa Point League</b>: tocca <b>Condividi</b> <span style="font-size:18px">\u2b06\ufe0e</span> in basso, poi <b>Aggiungi a Home</b>.' : '\ud83d\udcf2 Per installare Point League apri questa pagina in <b>Safari</b>, poi Condividi \u2192 Aggiungi a Home.', null, null);
+      var passi = safari
+        ? '<div style="font-weight:700;font-size:16px;margin-bottom:6px">\ud83d\udcf2 Installa Point League sul tuo iPhone</div>' +
+          '<ol style="margin:0 0 6px 20px;padding:0">' +
+          '<li>Tocca <b>Condividi</b> <span style="font-size:18px">\u2b06\ufe0e</span> (il quadrato con la freccia, in basso)</li>' +
+          '<li>Scorri e scegli <b>Aggiungi a Home</b></li>' +
+          '<li>Tocca <b>Aggiungi</b> in alto a destra</li></ol>' +
+          '<div style="text-align:center;font-size:22px;line-height:1">\u2b07\ufe0e</div>'
+        : '<div style="font-weight:700;font-size:16px;margin-bottom:6px">\ud83d\udcf2 Apri questa pagina in Safari</div>' +
+          'Su iPhone l\'installazione funziona solo da <b>Safari</b>. Copia l\'indirizzo, aprilo in Safari e poi: Condividi \u2192 Aggiungi a Home.';
+      mostra(passi, null, null);
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { setTimeout(pronto, 1500); }); else setTimeout(pronto, 1500);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { setTimeout(pronto, 800); }); else setTimeout(pronto, 800);
   }
+  if (android && forza) setTimeout(function() {   // se Chrome non ha offerto il pulsante, istruzioni a mano
+    mostra('\ud83d\udcf2 <b>Installa Point League</b>: tocca il menu <b>\u22ee</b> in alto a destra, poi <b>Installa app</b> (o "Aggiungi a schermata Home").', null, null);
+  }, 2500);
 })();
