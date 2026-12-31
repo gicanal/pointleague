@@ -31,7 +31,7 @@
     f.innerHTML = 'Indirizzo di prova non configurato.<br>Modifica <b>prova/config.js</b> nel repository.';
     document.getElementById('app').style.display = 'none';
   } else {
-    var url = PROVA_URL + '?mode=reception';
+    var url = PROVA_URL + '?mode=reception&debug=1';
     document.getElementById('app').src = url;
     f.innerHTML = 'Impossibile caricare l\'app. <a href="' + url + '">Aprila direttamente</a>';
   }
